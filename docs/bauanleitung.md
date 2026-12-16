@@ -66,9 +66,9 @@ Drucken Sie zuerst den Lochtest. Erst wenn die Buttons passen, drucken Sie das G
 
 Die Taster gehen direkt an den Pi, die LEDs über die ULN2003-Platine. Alles wird nur gesteckt. Die Pin-Nummern sind die physischen Nummern der 40-poligen Leiste: Pin 1 ist der Pin an der Ecke näher zur SD-Karte, die ungeraden Nummern liegen auf der Innenreihe.
 
-![Verdrahtung: Pi, Treiberplatine, drei Buttons](bilder/verdrahtung_5v.png)
+![Verdrahtung: Pi, Treiberplatine und alle vier Buttons](bilder/verdrahtung_5v.png)
 
-Das Schaltbild zeigt die drei Farbbuttons. Der weisse Weiter-Button wird genauso angeschlossen: Taster an GPIO 23, LED über Kanal 4 der Treiberplatine (siehe Tabelle).
+Das Schaltbild zeigt alle Verbindungen, auch den weissen Weiter-Button. Die COM-Kontakte der vier Taster und die LED-Plus-Kontakte werden jeweils mit kurzen Brücken von Button zu Button weitergeführt. So braucht jede dieser Sammelleitungen nur ein Kabel zum Pi bzw. zur Treiberplatine. Die Bilder lassen sich mit `python3 docs/bilder/verdrahtung.py` neu erzeugen (SVG und PNG).
 
 | Von | Nach | Pi-Pin | GPIO |
 | --- | --- | --- | --- |
@@ -99,14 +99,14 @@ Das Schaltbild zeigt die drei Farbbuttons. Der weisse Weiter-Button wird genauso
 
 Auch Buttons mit reinen 12-V-LEDs laufen am Netzteil des Pi. Ein kleiner Aufwärtswandler („Step-up“) macht aus den 5 V des Pi die 12 V für die LEDs. Software, Gehäuse und Taster-Verdrahtung bleiben gleich.
 
-![Verdrahtung 12-V-Variante mit Step-up-Wandler](bilder/verdrahtung_12v.png)
+![Verdrahtung 12-V-Variante mit Step-up-Wandler und allen vier Buttons](bilder/verdrahtung_12v.png)
 
 **Zusätzliche Teile**
 
 | Teil | Menge | Hinweis |
 | --- | --- | --- |
-| Aufwärtswandler 5 V → 12 V, z. B. Modul MT3608 | 1 | Modul mit fest eingestellten 12 V erspart das Einstellen |
-| Multimeter | 1 | nur für einstellbare Module wie das MT3608 |
+| Aufwärtswandler TRU COMPONENTS TC-9927160 (Conrad Best.-Nr. 2481790) | 1 | Step-up mit LM2577, Eingang 3,5–35 V, Ausgang 5–55 V einstellbar, bis 2 A, ca. 43 × 30 × 12 mm |
+| Multimeter | 1 | zum Einstellen der 12 V am Wandler |
 | Arcade-Buttons 60 mm mit 12-V-LED | 3 | ersetzen die 5-V-Buttons, z. B. BerryBase AB60L12 |
 | Weiter-Button 44 mm mit 12-V-LED | 1 | alle vier Buttons müssen dieselbe LED-Spannung haben |
 
@@ -120,10 +120,11 @@ Auch Buttons mit reinen 12-V-LEDs laufen am Netzteil des Pi. Ein kleiner Aufwär
 | Wandler OUT− | ULN2003 Stromanschluss − |
 | LED + aller vier Buttons | ULN2003, fünfter Pin des Motorsteckers (jetzt +12 V) |
 
-1. **Spannung zuerst einstellen:** Beim MT3608 den Wandler allein an den Pi hängen, Pi einschalten und am Ausgang mit dem Multimeter messen. Das kleine Potentiometer drehen, bis 12 V anliegen. Erst dann die ULN2003-Platine anschliessen.
+1. **Spannung zuerst einstellen:** Der Wandler kommt nicht auf 12 V eingestellt. Ihn allein an den Pi hängen (IN+ an Pin 2, IN− an Pin 6), Pi einschalten und zwischen OUT+ und OUT− mit dem Multimeter messen. Mit einem kleinen Schraubendreher am Potentiometer drehen, bis 12,0 V anliegen. Erst dann die ULN2003-Platine anschliessen.
+   Die Anschlüsse liegen am Modul in der Reihenfolge IN+, IN−, OUT−, OUT+. OUT+ und OUT− also nicht nach der Lage verwechseln, sondern nach der Beschriftung anschliessen.
 2. **Die ganze Platine an 12 V:** Die ULN2003-Platine bekommt komplett 12 V, nicht nur die LEDs. Sonst fliesst Strom über ihre Schutzdioden zurück in die 5-V-Leitung des Pi, und die LEDs gehen nie ganz aus.
 3. **12 V nie an die GPIO-Leiste:** Die Taster bleiben an 3,3-V-Pins und GND. Ein 12-V-Kabel an einem GPIO-Pin beschädigt den Pi.
-4. **Einbau:** Den Wandler mit doppelseitigem Klebeband hinten rechts neben die ULN2003-Platine kleben, mit der Platine nach oben und ohne Kontakt zu anderen Teilen.
+4. **Einbau:** Den Wandler (ca. 43 × 30 mm) mit doppelseitigem Klebeband hinten rechts neben die ULN2003-Platine kleben, mit den Bauteilen nach oben und ohne Kontakt zu anderen Teilen. Das Potentiometer bleibt von oben erreichbar, wenn das Oberteil abgenommen ist.
 
 **Strom:** Vier 12-V-LEDs brauchen zusammen typischerweise 40–80 mA. Auf der 5-V-Seite sind das grob 130–230 mA, inklusive Verlust im Wandler. Das offizielle 2,5-A-Netzteil des Pi 3 reicht dafür gut.
 
