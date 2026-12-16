@@ -85,10 +85,12 @@ def plan(volt):
     # ---------- Step-up (nur 12 V) ----------
     if v12:
         o += [f'<rect x="385" y="548" width="140" height="100" rx="12" fill="#fff4e6" stroke="{INK}" stroke-width="2"/>',
-              text(455, 540, "Step-up 5 → 12 V", 14, 700, INK, "middle"),
+              text(455, 670, "Step-up 5 → 12 V", 14, 700, INK, "middle"),
+              text(455, 687, "TRU COMPONENTS TC-9927160", 12, 400, MUTE, "middle"),
               text(398, 585, "IN+", 13, 700), text(398, 625, "IN−", 13, 700),
               text(512, 585, "OUT+", 13, 700, INK, "end"), text(512, 625, "OUT−", 13, 700, INK, "end"),
-              text(455, 668, "zuerst auf 12 V einstellen", 12, 400, MUTE, "middle")]
+              text(455, 703, "zuerst auf 12 V einstellen", 12, 400, MUTE, "middle"),
+              text(455, 719, "Reihenfolge am Modul: IN+ IN− OUT− OUT+", 12, 400, MUTE, "middle")]
 
     # ---------- Buttons ----------
     bx = 1100
@@ -158,9 +160,9 @@ def plan(volt):
     for b in BTN:
         used[b[4]] = b[2]
         used[b[6]] = b[2]
-    gx, gy = 80, 790
-    o += [text(60, 706, "GPIO-Leiste von oben", 16, 700),
-          text(60, 728, "Pin 1 liegt an der Ecke zur SD-Karte. Ungerade Pins innen, gerade Pins am Platinenrand.", 13, 400, MUTE),
+    gx, gy = 80, 806
+    o += [text(60, 730, "GPIO-Leiste von oben", 16, 700),
+          text(60, 752, "Pin 1 liegt an der Ecke zur SD-Karte. Ungerade Pins innen, gerade Pins am Platinenrand.", 13, 400, MUTE),
           f'<rect x="{gx - 18}" y="{gy - 18}" width="{20 * 24 + 12}" height="60" rx="8" fill="#20232a"/>']
     for k in range(20):
         for r, pin in ((1, 2 * k + 1), (0, 2 * k + 2)):

@@ -28,6 +28,7 @@ Es gibt fertige Smiley-Terminals mit Auswertung, unter anderem HappyOrNot (Finnl
 | 20.11.2026 | Buzzer-Pult mit Raspberry Pi 4, 3D-Druck, 60-mm-Buttons mit LED, Strom nur über den Pi |
 | 20.11.2026 | LED-Ruhezustand: abwechselnd pulsierende Welle rot → gelb → grün |
 | 22.11.2026 | 12-V-Buttons sind möglich über Step-up-Wandler, weiterhin nur das Pi-Netzteil |
+| 16.12.2026 | Step-up für die 12-V-Variante: TRU COMPONENTS TC-9927160 (Conrad 2481790, LM2577, einstellbar). Ein Step-down kommt nicht in Frage, weil er aus 5 V keine 12 V machen kann |
 | 24.11.2026 | Eigene Webanwendung: mandantenfähig (mehrere Kunden), Vercel + Supabase, Terminals per Kopplungscode |
 | 24.11.2026 | Datenbank vorerst im Supabase-Projekt „wertebarometer“ (Gratisplan: max. 2 Projekte), eigenes Schema `stimmung` |
 | 24.11.2026 | Weiterentwicklung in Claude Code über dieses Repository |
