@@ -66,9 +66,9 @@ Drucken Sie zuerst den Lochtest. Erst wenn die Buttons passen, drucken Sie das G
 
 Die Taster gehen direkt an den Pi, die LEDs über die ULN2003-Platine. Alles wird nur gesteckt. Die Pin-Nummern sind die physischen Nummern der 40-poligen Leiste: Pin 1 ist der Pin an der Ecke näher zur SD-Karte, die ungeraden Nummern liegen auf der Innenreihe.
 
-![Verdrahtung: Pi, Treiberplatine, drei Buttons](bilder/verdrahtung_5v.png)
+![Verdrahtung: Pi, Treiberplatine und alle vier Buttons](bilder/verdrahtung_5v.png)
 
-Das Schaltbild zeigt die drei Farbbuttons. Der weisse Weiter-Button wird genauso angeschlossen: Taster an GPIO 23, LED über Kanal 4 der Treiberplatine (siehe Tabelle).
+Das Schaltbild zeigt alle Verbindungen, auch den weissen Weiter-Button. Die COM-Kontakte der vier Taster und die LED-Plus-Kontakte werden jeweils mit kurzen Brücken von Button zu Button weitergeführt. So braucht jede dieser Sammelleitungen nur ein Kabel zum Pi bzw. zur Treiberplatine. Die Bilder lassen sich mit `python3 docs/bilder/verdrahtung.py` neu erzeugen (SVG und PNG).
 
 | Von | Nach | Pi-Pin | GPIO |
 | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Das Schaltbild zeigt die drei Farbbuttons. Der weisse Weiter-Button wird genauso
 
 Auch Buttons mit reinen 12-V-LEDs laufen am Netzteil des Pi. Ein kleiner Aufwärtswandler („Step-up“) macht aus den 5 V des Pi die 12 V für die LEDs. Software, Gehäuse und Taster-Verdrahtung bleiben gleich.
 
-![Verdrahtung 12-V-Variante mit Step-up-Wandler](bilder/verdrahtung_12v.png)
+![Verdrahtung 12-V-Variante mit Step-up-Wandler und allen vier Buttons](bilder/verdrahtung_12v.png)
 
 **Zusätzliche Teile**
 
